@@ -1,0 +1,126 @@
+# IMPORTANT: replace YOUR-GITHUB-ACCOUNT/YOUR-REPOSITORY before deployment.
+# Authentication must be configured in Netlify before /admin can be used.
+backend:
+  name: github
+  repo: YOUR-GITHUB-ACCOUNT/YOUR-REPOSITORY
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+publish_mode: editorial_workflow
+site_url: https://YOUR-NETLIFY-SITE.netlify.app
+display_url: https://YOUR-NETLIFY-SITE.netlify.app
+
+collections:
+  - name: "site"
+    label: "Website Pages"
+    files:
+      - name: "home"
+        label: "Homepage and General Details"
+        file: "content/site.json"
+        fields:
+          - {label: "Sunday worship time", name: "service_time", widget: "string", default: "09:00–10:00"}
+          - {label: "Church email", name: "email", widget: "string", default: "stjohns_mdbg@mweb.co.za"}
+          - {label: "Facebook URL", name: "facebook", widget: "string", required: false}
+          - {label: "WhatsApp number", name: "whatsapp", widget: "string", required: false}
+          - {label: "Church exterior photograph", name: "hero_image", widget: "image", required: false}
+      - name: "beliefs"
+        label: "What We Believe"
+        file: "content/beliefs.md"
+        fields:
+          - {label: "Page introduction", name: "intro", widget: "string"}
+          - {label: "Belief statement", name: "body", widget: "markdown"}
+          - {label: "Downloadable document", name: "document", widget: "file", required: false}
+      - name: "history"
+        label: "Our History"
+        file: "content/history.md"
+        fields:
+          - {label: "History", name: "body", widget: "markdown"}
+  - name: "people"
+    label: "Leadership and Heritage"
+    folder: "content/people"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Name", name: "title", widget: "string"}
+      - {label: "Role", name: "role", widget: "select", options: ["Current elder", "Minister", "Former minister", "Elder emeritus", "Historical figure"]}
+      - {label: "Years of service", name: "years", widget: "string", required: false}
+      - {label: "Photograph", name: "photo", widget: "image", required: false}
+      - {label: "Biography / notes", name: "body", widget: "markdown", required: false}
+      - {label: "Contact details (only with permission)", name: "contact", widget: "string", required: false}
+      - {label: "Publish profile", name: "draft", widget: "boolean", default: false}
+  - name: "activities"
+    label: "Church Activities"
+    folder: "content/activities"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Activity name", name: "title", widget: "string"}
+      - {label: "Photograph", name: "photo", widget: "image", required: false}
+      - {label: "Description", name: "body", widget: "markdown"}
+      - {label: "Responsible person", name: "contact_person", widget: "string", required: false}
+      - {label: "Contact number", name: "contact_number", widget: "string", required: false}
+      - {label: "Website", name: "website", widget: "string", required: false}
+      - {label: "Publish activity", name: "draft", widget: "boolean", default: false}
+  - name: "events"
+    label: "Upcoming and Past Events"
+    folder: "content/events"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Event name", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime", time_format: "HH:mm", date_format: "DD/MM/YYYY"}
+      - {label: "Time", name: "time", widget: "string", required: false}
+      - {label: "Short description", name: "body", widget: "markdown", required: false}
+      - {label: "Photograph", name: "photo", widget: "image", required: false}
+      - {label: "Publish event", name: "draft", widget: "boolean", default: false}
+  - name: "albums"
+    label: "Photo Albums"
+    folder: "content/albums"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Album / event name", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime", time_format: false}
+      - {label: "Short description", name: "body", widget: "text", required: false}
+      - label: "Photographs"
+        name: "photos"
+        widget: "list"
+        field: {label: "Photograph", name: "image", widget: "image"}
+      - {label: "Publish album", name: "draft", widget: "boolean", default: false}
+  - name: "books"
+    label: "Recommended Books and Reading"
+    folder: "content/books"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Book title", name: "title", widget: "string"}
+      - {label: "Author", name: "author", widget: "string", required: false}
+      - {label: "Section", name: "category", widget: "select", options: ["Free Books", "Other Books to Read"]}
+      - {label: "Book cover", name: "cover", widget: "image", required: false}
+      - {label: "Short recommendation", name: "body", widget: "text", required: false}
+      - {label: "Free book link", name: "url", widget: "string", required: false}
+      - {label: "Publish book", name: "draft", widget: "boolean", default: false}
+  - name: "confessions"
+    label: "Confessions of Faith"
+    folder: "content/confessions"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Confession title", name: "title", widget: "string"}
+      - {label: "Introduction", name: "description", widget: "text", required: false}
+      - {label: "Text", name: "body", widget: "markdown"}
+      - {label: "Publish confession", name: "draft", widget: "boolean", default: false}
+  - name: "links"
+    label: "Useful Links and Bookstores"
+    folder: "content/links"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Name", name: "title", widget: "string"}
+      - {label: "Description", name: "body", widget: "text", required: false}
+      - {label: "Website URL", name: "url", widget: "string"}
+      - {label: "Logo or image", name: "image", widget: "image", required: false}
+      - {label: "Publish link", name: "draft", widget: "boolean", default: false}
