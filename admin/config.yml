@@ -2,7 +2,7 @@
 # Authentication must be configured in Netlify before /admin can be used.
 backend:
   name: github
-  repo: YOUR-GITHUB-ACCOUNT/YOUR-REPOSITORY
+  repo: St-Johns-Presbyterian-Church/stjohns-website
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
@@ -10,8 +10,8 @@ backend:
 media_folder: "assets/images"
 public_folder: "/assets/images"
 publish_mode: editorial_workflow
-site_url: https://YOUR-NETLIFY-SITE.netlify.app
-display_url: https://YOUR-NETLIFY-SITE.netlify.app
+site_url: https://stjohnsmiddelburg.netlify.app
+display_url: https://stjohnsmiddelburg.netlify.app
 
 collections:
   - name: "site"
