@@ -124,3 +124,36 @@ collections:
       - {label: "Website URL", name: "url", widget: "string"}
       - {label: "Logo or image", name: "image", widget: "image", required: false}
       - {label: "Publish link", name: "draft", widget: "boolean", default: false}
+
+
+  - name: "giving"
+    label: "Giving Information"
+    files:
+      - name: "giving"
+        label: "Church Giving Details"
+        file: "content/giving.md"
+        fields:
+          - {label: "Introduction", name: "intro", widget: "markdown"}
+          - {label: "Scripture reference", name: "scripture", widget: "string", default: "2 Corinthians 9:7 (ESV)"}
+          - {label: "Scripture text", name: "scripture_text", widget: "text", default: "Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver."}
+          - {label: "Bank name", name: "bank_name", widget: "string", required: false}
+          - {label: "Account holder", name: "account_holder", widget: "string", required: false}
+          - {label: "Account number", name: "account_number", widget: "string", required: false}
+          - {label: "Account type", name: "account_type", widget: "string", required: false}
+          - {label: "Branch code", name: "branch_code", widget: "string", required: false}
+          - {label: "Payment reference", name: "reference", widget: "string", required: false}
+          - {label: "Additional instructions", name: "instructions", widget: "text", required: false}
+          - {label: "Show on website", name: "published", widget: "boolean", default: false}
+
+  - name: "gospel"
+    label: "What Is the Gospel?"
+    files:
+      - name: "gospel"
+        label: "The Good News – The Gospel of Peace"
+        file: "content/gospel.md"
+        fields:
+          - {label: "Page title", name: "title", widget: "string", default: "The Good News – The Gospel of Peace"}
+          - {label: "Gospel letter", name: "body", widget: "markdown"}
+          - {label: "Invitation heading", name: "invitation_heading", widget: "string", default: "Would you like to talk to someone?"}
+          - {label: "Invitation text", name: "invitation", widget: "text"}
+          - {label: "Show on website", name: "published", widget: "boolean", default: false}
