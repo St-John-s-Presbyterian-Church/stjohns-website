@@ -2,7 +2,7 @@
 # Authentication must be configured in Netlify before /admin can be used.
 backend:
   name: github
-  repo: St-Johns-Presbyterian-Church/stjohns-website
+  repo: St-John-s-Presbyterian-Church/stjohns-website
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
