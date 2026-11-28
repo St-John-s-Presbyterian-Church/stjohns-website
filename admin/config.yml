@@ -127,7 +127,7 @@ collections:
 
 
   - name: "giving"
-    label: "Giving Information"
+    label: "Financial Giving"
     files:
       - name: "giving"
         label: "Church Giving Details"
