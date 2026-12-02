@@ -59,11 +59,14 @@ collections:
     fields:
       - {label: "Activity name", name: "title", widget: "string"}
       - {label: "Photograph", name: "photo", widget: "image", required: false}
-      - {label: "Description", name: "body", widget: "markdown"}
+      - {label: "Short description", name: "body", widget: "text"}
       - {label: "Responsible person", name: "contact_person", widget: "string", required: false}
       - {label: "Contact number", name: "contact_number", widget: "string", required: false}
-      - {label: "Website", name: "website", widget: "string", required: false}
-      - {label: "Publish activity", name: "draft", widget: "boolean", default: false}
+      - {label: "WhatsApp number", name: "whatsapp", widget: "string", required: false}
+      - {label: "Email address", name: "email", widget: "string", required: false}
+      - {label: "Website or Facebook page", name: "website", widget: "string", required: false}
+      - {label: "Display order", name: "order", widget: "number", default: 10, value_type: "int", required: false}
+      - {label: "Publish activity", name: "published", widget: "boolean", default: false}
   - name: "events"
     label: "Upcoming and Past Events"
     folder: "content/events"
